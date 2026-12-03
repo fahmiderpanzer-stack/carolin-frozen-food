@@ -1,0 +1,274 @@
+/* ==========================================================================
+   PRODUCT DETAIL PAGE STYLESHEET (detail.html)
+   Detail Bento Layout, Specifications, Quantity Selector & Action Buttons
+   ========================================================================== */
+.detail-layout {
+    display: grid;
+    grid-template-columns: 1.05fr 1.15fr;
+    gap: 36px;
+    align-items: start;
+    margin-bottom: 48px;
+}
+
+.detail-visual-box {
+    background: var(--bg-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    position: sticky;
+    top: 94px;
+}
+
+.detail-visual-img-wrap {
+    width: 100%;
+    height: 380px;
+    background: var(--bg-subtle);
+    border-radius: var(--radius-inner);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    border: 1px solid var(--border-line);
+}
+
+.detail-visual-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.detail-visual-img-wrap:hover img {
+    transform: scale(1.04);
+}
+
+.detail-badges-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.detail-trust-pill {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-btn);
+    padding: 10px 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+}
+
+.detail-trust-pill svg {
+    color: var(--cold-mint);
+}
+
+.detail-info-box {
+    background: var(--bg-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    padding: 30px;
+}
+
+.detail-cat-badge {
+    background: var(--brand-light);
+    color: var(--brand-primary);
+    border: 1px solid #fecaca;
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 11.5px;
+    font-weight: 700;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.detail-title {
+    font-size: 26px;
+    font-weight: 900;
+    color: var(--text-primary);
+    line-height: 1.25;
+    margin-bottom: 10px;
+    letter-spacing: -0.4px;
+}
+
+.detail-rating-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-bottom: 18px;
+}
+
+.detail-stars {
+    color: #d97706;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.detail-price-box {
+    background: linear-gradient(135deg, var(--brand-light) 0%, #ffffff 100%);
+    border: 1.5px solid #fecaca;
+    border-radius: var(--radius-inner);
+    padding: 16px 22px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
+.detail-price {
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--brand-primary);
+    letter-spacing: -0.5px;
+}
+
+.detail-price-note {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.detail-desc {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.detail-spec-box {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-inner);
+    padding: 18px 20px;
+    margin-bottom: 24px;
+}
+
+.detail-spec-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.detail-spec-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    font-size: 12.5px;
+}
+
+.spec-item-label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.spec-item-val {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.detail-qty-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-line);
+    border-bottom: 1px solid var(--border-line);
+    margin-bottom: 22px;
+}
+
+.detail-qty-label {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.detail-action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 14px;
+}
+
+.btn-detail-cart {
+    background: #ffffff;
+    color: var(--brand-primary);
+    border: 1.5px solid var(--brand-primary);
+    border-radius: var(--radius-btn);
+    padding: 13px 20px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-detail-cart:hover {
+    background: var(--brand-light);
+    transform: translateY(-1px);
+}
+
+.btn-detail-buy {
+    background: linear-gradient(135deg, #ea580c 0%, #d97706 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 13px 24px;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.3);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-detail-buy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(234, 88, 12, 0.42);
+    background: linear-gradient(135deg, #c2410c 0%, #b45309 100%);
+}
+
+
+/* Product Detail Responsive */
+@media (max-width: 900px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-visual-box {
+        position: static;
+    }
+}
+
+@media (max-width: 720px) {
+    .detail-action-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-visual-img-wrap {
+        height: 280px;
+    }
+
+    .detail-spec-grid {
+        grid-template-columns: 1fr;
+    }
+}

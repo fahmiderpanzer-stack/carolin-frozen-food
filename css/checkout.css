@@ -1,0 +1,246 @@
+/* ==========================================================================
+   CHECKOUT PAGE STYLESHEET (checkout.html)
+   Two-Column Checkout Grid, Shipping Couriers, Payment Panels & Voucher Box
+   ========================================================================== */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 32px;
+    align-items: start;
+}
+
+.checkout-form-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+}
+
+.checkout-step-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--brand-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.step-num {
+    width: 26px;
+    height: 26px;
+    background: var(--brand-primary);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Shipping Courier Selector */
+.courier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.courier-option {
+    border: 1.5px solid var(--border-line);
+    border-radius: var(--radius-inner);
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    position: relative;
+    background: #ffffff;
+}
+
+.courier-option:hover {
+    border-color: var(--brand-primary);
+    background: var(--bg-page);
+}
+
+.courier-option input[type="radio"] {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    accent-color: var(--brand-primary);
+}
+
+.courier-option.selected {
+    border-color: var(--brand-primary);
+    background: var(--brand-light);
+}
+
+.courier-name {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 3px;
+}
+
+.courier-est {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 5px;
+}
+
+.courier-price {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--brand-primary);
+}
+
+/* Payment Method Cards */
+.payment-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.payment-card-opt {
+    border: 1.5px solid var(--border-line);
+    border-radius: var(--radius-inner);
+    padding: 14px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    display: block;
+    background: #ffffff;
+}
+
+.payment-card-opt:hover {
+    border-color: var(--brand-primary);
+    background: var(--bg-page);
+}
+
+.payment-card-opt.selected {
+    border-color: var(--brand-primary);
+    background: var(--brand-light);
+}
+
+.payment-icon {
+    font-size: 24px;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.payment-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: block;
+}
+
+.payment-detail-panel {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-inner);
+    padding: 18px;
+    margin-bottom: 22px;
+    display: none;
+}
+
+.payment-detail-panel.active {
+    display: block;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Voucher Box in Summary */
+.voucher-form-box {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-line);
+}
+
+.voucher-input-group {
+    display: flex;
+    gap: 8px;
+}
+
+.voucher-input-group input {
+    flex: 1;
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-btn);
+    padding: 8px 14px;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    font-weight: 700;
+    outline: none;
+    letter-spacing: 0.5px;
+}
+
+.voucher-input-group input:focus {
+    border-color: var(--brand-primary);
+}
+
+.voucher-input-group button {
+    background: var(--brand-primary);
+    color: #ffffff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 8px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.voucher-input-group button:hover {
+    background: var(--brand-dark);
+}
+
+.copy-va-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #ffffff;
+    border: 1.5px dashed var(--brand-primary);
+    border-radius: var(--radius-inner);
+    padding: 12px 16px;
+    margin: 12px 0;
+}
+
+.copy-va-box strong {
+    font-size: 15.5px;
+    letter-spacing: 1px;
+    color: var(--brand-primary);
+}
+
+.btn-copy-sm {
+    background: var(--bg-subtle);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-sm);
+    padding: 5px 14px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.btn-copy-sm:hover {
+    background: var(--brand-primary);
+    color: #ffffff;
+}
+
+
+/* Checkout Responsive */
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}

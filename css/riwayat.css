@@ -1,0 +1,34 @@
+/* ==========================================================================
+   ORDER HISTORY PAGE STYLESHEET (riwayat.html)
+   Order Cards, Headers, Status Pills & Reorder Controls
+   ========================================================================== */
+.order-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    margin-bottom: 20px;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.order-card:hover {
+    box-shadow: var(--shadow-card);
+    border-color: #fecaca;
+    transform: translateY(-2px);
+}
+
+.order-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-line);
+    margin-bottom: 14px;
+}
+
+.order-id {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: var(--brand-primary);
+}

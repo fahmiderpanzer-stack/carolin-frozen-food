@@ -1,0 +1,437 @@
+/* ==========================================================================
+   ORDER CONFIRMATION & RECEIPT PAGE STYLESHEET (konfirmasi.html)
+   Cold Chain Tracker, Customer Confirm Box, Printable Receipt & Rating Banner
+   ========================================================================== */
+.customer-confirm-card {
+    background: #ecfeff;
+    border: 1px solid var(--cold-mint-border);
+    border-radius: var(--radius-inner);
+    padding: 18px 22px;
+    text-align: left;
+    margin-top: 18px;
+}
+
+.customer-confirm-card.verified {
+    background: var(--bg-subtle);
+    border-color: var(--border-line);
+    box-shadow: none;
+}
+
+.confirm-badge {
+    display: inline-block;
+    background: var(--cold-mint-bg);
+    color: var(--cold-mint);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 8px;
+    border: 1px solid var(--cold-mint-border);
+}
+
+.customer-confirm-card h3 {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.customer-confirm-card p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.55;
+    margin-bottom: 14px;
+}
+
+.confirmation-container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding-bottom: 44px;
+}
+
+.confirmation-success-hero {
+    text-align: center;
+    background: #ffffff;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    padding: 34px 26px;
+    margin-bottom: 26px;
+}
+
+.success-check-badge {
+    width: 64px;
+    height: 64px;
+    background: var(--cold-mint-bg);
+    color: var(--cold-mint);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 16px;
+    box-shadow: 0 4px 14px rgba(8, 145, 178, 0.18);
+}
+
+.success-title {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.4px;
+}
+
+.success-subtitle {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.order-id-badge {
+    color: var(--brand-primary);
+    background: var(--brand-light);
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-weight: 800;
+    display: inline-block;
+    border: 1px solid #fecaca;
+}
+
+.cold-tracker-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-inner);
+    padding: 18px 22px;
+    text-align: left;
+    margin-top: 16px;
+}
+
+.cold-tracker-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.cold-tracker-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--cold-mint);
+    border-radius: 50%;
+    animation: coldPulse 2s infinite;
+}
+
+@keyframes coldPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.tracker-steps {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 14px 0;
+}
+
+.tracker-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    text-align: center;
+}
+
+.tracker-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--bg-subtle);
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    font-weight: 800;
+}
+
+.tracker-step.done .tracker-icon {
+    background: var(--cold-mint);
+    color: #ffffff;
+}
+
+.tracker-step.current .tracker-icon {
+    background: var(--brand-accent);
+    color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.25);
+}
+
+.tracker-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+.tracker-line {
+    flex: 1;
+    height: 2px;
+    background: var(--border-line);
+    margin: 0 8px;
+    margin-top: -18px;
+}
+
+.tracker-line.done {
+    background: var(--cold-mint);
+}
+
+/* Official Printable Receipt Card */
+.receipt-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+    margin-bottom: 26px;
+}
+
+.receipt-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 20px;
+    border-bottom: 2px dashed var(--border-line);
+    margin-bottom: 22px;
+}
+
+.receipt-title {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: var(--brand-primary);
+    background: var(--brand-light);
+    padding: 4px 10px;
+    border-radius: var(--radius-pill);
+    margin-bottom: 6px;
+}
+
+.receipt-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.receipt-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    margin-bottom: 5px;
+}
+
+.receipt-table-wrap {
+    overflow-x: auto;
+    margin-bottom: 22px;
+}
+
+.receipt-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.receipt-table th {
+    text-align: left;
+    padding: 12px 10px;
+    background: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-weight: 800;
+    font-size: 12px;
+    border-bottom: 1px solid var(--border-line);
+}
+
+.receipt-table td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--border-line);
+    vertical-align: middle;
+}
+
+.receipt-summary-block {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-inner);
+    padding: 18px 22px;
+    margin-bottom: 18px;
+}
+
+.receipt-sum-line {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 7px;
+}
+
+.receipt-sum-line.total {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 2px solid var(--border-card);
+    font-size: 16.5px;
+    font-weight: 900;
+    color: var(--brand-primary);
+}
+
+.receipt-footer-note {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    text-align: center;
+    border-top: 1px dashed var(--border-line);
+    padding-top: 14px;
+}
+
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 28px;
+}
+
+.confirmation-actions .btn-primary {
+    background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+    color: #ffffff !important;
+    border: none;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+}
+
+.confirmation-actions .btn-give-rating {
+    background: linear-gradient(135deg, #0d3829 0%, #165b43 100%);
+    color: #ffffff !important;
+    border: none;
+    font-weight: 800;
+    box-shadow: 0 4px 14px rgba(13, 56, 41, 0.35);
+}
+
+.confirmation-actions .btn-secondary {
+    background: #ffffff !important;
+    color: #1e293b !important;
+    border: 1.5px solid #cbd5e1 !important;
+    font-weight: 700 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.confirmation-actions .btn-secondary:hover {
+    background: #f8fafc !important;
+    border-color: #94a3b8 !important;
+    color: #0d3829 !important;
+}
+
+.confirmation-actions .btn-browse-more {
+    background: #f1f5f9;
+    color: #334155 !important;
+    border: 1.5px solid #cbd5e1;
+    border-radius: var(--radius-btn);
+    padding: 14px 24px;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.confirmation-actions .btn-browse-more:hover {
+    background: #e2e8f0;
+    color: #0f172a !important;
+    border-color: #94a3b8;
+}
+
+.rating-invite-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: linear-gradient(135deg, #fff7ed 0%, #fef3c7 100%);
+    border: 1.5px solid #fed7aa;
+    border-radius: var(--radius-inner);
+    padding: 16px 20px;
+    margin: 20px 0;
+    box-shadow: 0 2px 8px rgba(234, 88, 12, 0.08);
+}
+
+.rating-invite-banner.reviewed {
+    background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+    border-color: #a7f3d0;
+}
+
+.rating-invite-icon {
+    font-size: 28px;
+    flex-shrink: 0;
+}
+
+.rating-invite-info {
+    flex: 1;
+}
+
+.rating-invite-info strong {
+    display: block;
+    font-size: 13.5px;
+    color: #0f172a;
+    margin-bottom: 2px;
+}
+
+.rating-invite-info p {
+    font-size: 12px;
+    color: #475569;
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+
+/* Print Receipt Rules */
+
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .site-header,
+    .page-header-box,
+    .checkout-steps-bar,
+    .site-footer,
+    .no-print,
+    .cold-tracker-card,
+    .confirmation-actions {
+        display: none !important;
+    }
+
+    .page-main {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .confirmation-container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .confirmation-success-hero {
+        display: none !important;
+    }
+
+    .receipt-card {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+}

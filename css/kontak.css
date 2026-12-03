@@ -1,0 +1,24 @@
+/* ==========================================================================
+   CONTACT & SUPPORT PAGE STYLESHEET (kontak.html)
+   Two-Column Contact Form Layout & Official Support Channels
+   ========================================================================== */
+.checkout-layout {
+    display: grid;
+    grid-template-columns: 1fr 390px;
+    gap: 32px;
+    align-items: start;
+}
+
+.checkout-form-card {
+    background: var(--bg-surface);
+    border-radius: var(--radius-card);
+    border: 1px solid var(--border-line);
+    box-shadow: var(--shadow-sm);
+    padding: 28px;
+}
+
+@media (max-width: 900px) {
+    .checkout-layout {
+        grid-template-columns: 1fr;
+    }
+}

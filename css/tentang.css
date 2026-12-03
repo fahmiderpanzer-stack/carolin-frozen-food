@@ -1,0 +1,18 @@
+/* ==========================================================================
+   ABOUT US PAGE STYLESHEET (tentang.html)
+   Brand Philosophy Bento Card & Cold Chain Pillars
+   ========================================================================== */
+.about-philosophy-card {
+    background: #ffffff;
+    border: 1px solid var(--border-line);
+    border-radius: 24px;
+    padding: 40px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 30px;
+}
+
+@media (max-width: 720px) {
+    .about-philosophy-card {
+        padding: 24px;
+    }
+}

@@ -1,0 +1,22 @@
+/* ==========================================================================
+   CATALOG MENU PAGE STYLESHEET (menu.html)
+   Category Filter Tabs & Catalog Toolbar Layout
+   ========================================================================== */
+/* Category Filter Tabs */
+.category-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+
+
+.catalog-toolbar {
+    background: #ffffff;
+    border: 1px solid var(--border-card);
+    border-radius: var(--radius-card);
+    padding: 18px 20px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 28px;
+}
