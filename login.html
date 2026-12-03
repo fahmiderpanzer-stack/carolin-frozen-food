@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk Akun Pelanggan | Carolin Frozen Food</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-body">
+
+    <!-- Decorative Cold Chain Ambient Glows -->
+    <div class="ambient-glow glow-top" aria-hidden="true"></div>
+    <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
+    <!-- Top Left Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+        <a href="index.html" class="crumb-link crumb-home" title="Kembali ke Beranda">
+            <svg class="icon-crumb-home" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Beranda</span>
+        </a>
+        <span class="crumb-sep">›</span>
+        <span class="crumb-current">Masuk Akun Pelanggan</span>
+    </nav>
+
+    <!-- Top Center Profile Avatar & Title -->
+    <header class="account-header">
+        <div class="avatar-ring-wrapper">
+            <div class="avatar-ring" aria-hidden="true">
+                <img src="images/user-avatar.png" alt="Ikon Akun Pengguna" class="avatar-img" width="133" height="133">
+            </div>
+            <div class="avatar-pulse-badge" title="Status Sistem: Online"></div>
+        </div>
+        <h2 class="account-title">KELOLA AKUN SAYA</h2>
+    </header>
+
+    <!-- Main Container -->
+    <main class="login-container">
+        
+        <!-- Brand Logo Row -->
+        <div class="brand-row">
+            <a href="index.html" class="brand-link" title="Carolin Frozen Food - Kembali ke Beranda">
+                <img src="images/carolin-logo.png" alt="Carolin Frozen Food" class="brand-logo-img">
+            </a>
+        </div>
+
+        <!-- Main Form Card Container -->
+        <div class="login-card-wrapper">
+            <section class="login-card-content">
+                
+                <!-- Status & Customer Service Line -->
+                <div class="status-row">
+                    <div class="status-pill" title="Sistem cold-storage dan suhu pengiriman terpantau aktif">
+                      
+                      
+                    </div>
+                    <button type="button" class="support-btn" title="Hubungi Bantuan & Layanan Pelanggan" aria-label="Bantuan Layanan Pelanggan" onclick="openSupportModal()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                            <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+                            <path d="M21 16v2a4 4 0 0 1-4 4h-4"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Welcome Text -->
+                <div class="welcome-section">
+                    <h1 class="welcome-heading">Masuk ke Akun Anda</h1>
+                    <p class="welcome-subtext">Akses keranjang belanja beku Anda, riwayat pesanan, voucher member, dan promo sub-zero eksklusif.</p>
+                </div>
+
+                <!-- Social Login Buttons -->
+                <div class="social-login-group">
+                    <button type="button" class="btn-social btn-google" id="btnGoogle" onclick="handleSocialLogin('Google')">
+                        <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24">
+                            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+                        </svg>
+                        <span>Masuk dengan Google</span>
+                    </button>
+
+                    <button type="button" class="btn-social btn-whatsapp" id="btnWhatsapp" onclick="handleSocialLogin('WhatsApp OTP')">
+                        <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="#047857">
+                            <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.63C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.04 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19.01L7.55 18.83L4.43 19.65L5.26 16.61L5.06 16.29C4.24 14.99 3.8 13.47 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67M9.05 7.42C8.84 7.42 8.5 7.5 8.21 7.81C7.92 8.12 7.1 8.89 7.1 10.45C7.1 12.01 8.24 13.51 8.4 13.72C8.56 13.93 10.63 17.12 13.8 18.49C14.56 18.81 15.15 19.01 15.61 19.16C16.38 19.4 17.07 19.37 17.62 19.28C18.24 19.19 19.53 18.5 19.8 17.74C20.06 16.98 20.06 16.32 19.98 16.19C19.9 16.06 19.7 15.98 19.39 15.83C19.09 15.67 17.58 14.93 17.3 14.83C17.02 14.73 16.82 14.68 16.61 14.99C16.41 15.29 15.82 15.98 15.64 16.19C15.46 16.39 15.28 16.42 14.98 16.27C14.67 16.11 13.7 15.79 12.55 14.77C11.66 13.97 11.06 12.98 10.89 12.68C10.71 12.37 10.87 12.21 11.03 12.05C11.17 11.92 11.34 11.69 11.5 11.5C11.65 11.32 11.7 11.19 11.8 10.99C11.9 10.78 11.85 10.6 11.78 10.45C11.7 10.29 11.11 8.84 10.86 8.25C10.63 7.67 10.38 7.75 10.2 7.74C10.02 7.73 9.82 7.73 9.61 7.73C9.41 7.73 9.1 7.81 8.89 8.04L9.05 7.42Z"/>
+                        </svg>
+                        <span>Masuk WhatsApp OTP</span>
+                    </button>
+                </div>
+
+                <!-- Divider Line -->
+                <div class="divider-row">
+                    <span class="divider-line"></span>
+                    <span class="divider-text">ATAU MASUK DENGAN EMAIL / NO. HP</span>
+                    <span class="divider-line"></span>
+                </div>
+
+                <!-- Form Login -->
+                <form id="exactLoginForm" onsubmit="handleExactLogin(event)">
+                    
+                    <!-- Email / Phone Input -->
+                    <div class="field-group">
+                        <label for="identifierInput" class="field-label">Email atau Nomor Handphone</label>
+                        <div class="pill-input-box" id="identifierBox">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                            </svg>
+                            <input 
+                                type="text" 
+                                id="identifierInput" 
+                                name="identifier" 
+                                required 
+                                placeholder="contoh: nadia@email.com atau 0812xxxx"
+                                autocomplete="username"
+                                oninput="validateIdentifier(this)"
+                            >
+                            <span class="field-check-icon" id="identifierCheck" aria-hidden="true">✓</span>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div class="field-group">
+                        <div class="field-label-row">
+                            <label for="passwordInput" class="field-label">Kata Sandi / PIN Keamanan</label>
+                            <button type="button" class="forgot-link-btn" onclick="openForgotModal()">Lupa Kata Sandi?</button>
+                        </div>
+                        <div class="pill-input-box" id="passwordBox">
+                            <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                            </svg>
+                            <input 
+                                type="password" 
+                                id="passwordInput" 
+                                name="password" 
+                                required 
+                                minlength="4" 
+                                placeholder="Masukkan kata sandi akun Anda"
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="eye-toggle-btn" id="eyeToggleBtn" onclick="togglePasswordVisibility()" aria-label="Tampilkan atau sembunyikan kata sandi" title="Tampilkan/Sembunyikan Kata Sandi">
+                                <svg id="eyeIcon" class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path>
+                                    <circle cx="12" cy="12" r="3"></circle>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Meta Row: Remember Me & Auto-logout -->
+                    <div class="meta-row">
+                        <label class="remember-label" title="Tetap masuk selama 14 hari di browser ini">
+                            <input type="checkbox" id="rememberMe" checked class="custom-checkbox-input">
+                            <span class="custom-checkbox-box">
+                                <svg class="check-icon" width="10" height="8" viewBox="0 0 12 10" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <polyline points="1.5 5 4.5 8 10.5 1.5"></polyline>
+                                </svg>
+                            </span>
+                            <span class="remember-text">Ingat saya di perangkat ini</span>
+                        </label>
+
+                        <div class="autologout-badge" title="Sesi akan otomatis ditutup setelah 14 hari demi keamanan akun">
+                            <svg class="shield-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                            <span>Auto-logout 14 hari</span>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-submit-main" id="btnSubmit">
+                        <span class="btn-text">Masuk Sekarang</span>
+                        <span class="btn-arrow" aria-hidden="true">→</span>
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                    </button>
+                </form>
+
+                <!-- Bottom Banner Card for Registration -->
+                <div class="register-card-banner">
+                    <button type="button" class="btn-register-pill" onclick="openRegisterModal()">Daftar Akun Baru</button>
+                </div>
+
+                <div style="margin-top: 18px; text-align: center;">
+                    <a href="admin.html" style="font-size: 11.5px; color: var(--text-muted); font-weight: 600; display: inline-flex; align-items: center; gap: 5px; text-decoration: none; padding: 6px 14px; border-radius: 9999px; background: rgba(0,0,0,0.04);">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+                        <span>Portal Pengelolaan Toko (Masuk sebagai Admin) →</span>
+                    </a>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal 1: Lupa Kata Sandi -->
+    <div id="forgotModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'forgotModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Pemulihan Kata Sandi</h3>
+                <button type="button" class="modal-close-btn" onclick="closeModal('forgotModal')">&times;</button>
+            </div>
+            <p class="modal-desc">Pilih jalur pengiriman kode verifikasi OTP untuk menyetel ulang kata sandi akun Carolin Frozen Food Anda:</p>
+            <div class="modal-options">
+                <button type="button" class="modal-opt-btn" onclick="sendOtp('WhatsApp')">
+                    <span class="opt-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    </span>
+                    <span class="opt-text"><strong>Kirim via WhatsApp</strong><small>Instan ke nomor terdaftar Anda</small></span>
+                </button>
+                <button type="button" class="modal-opt-btn" onclick="sendOtp('Email')">
+                    <span class="opt-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    </span>
+                    <span class="opt-text"><strong>Kirim via Email</strong><small>Tautan pemulihan aman ke kotak masuk</small></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Bantuan Layanan Dingin -->
+    <div id="supportModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'supportModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Bantuan Rantai Dingin 24/7</h3>
+                <button type="button" class="modal-close-btn" onclick="closeModal('supportModal')">&times;</button>
+            </div>
+            <p class="modal-desc">Tim Customer Care Carolin siap membantu kendala akun, pemesanan, atau pertanyaan penyimpanan beku:</p>
+            <div class="support-channels">
+                <a href="https://wa.me/6281234567890" target="_blank" class="channel-card">
+                    <span class="channel-badge wa">WhatsApp Resmi</span>
+                    <strong>+62 812-3456-7890</strong>
+                    <small>Respon cepat dalam 3-5 menit</small>
+                </a>
+                <div class="channel-card">
+                    <span class="channel-badge email">Email Support</span>
+                    <strong>halo@carolinfrozen.com</strong>
+                    <small>Senin – Minggu, 07:00 – 22:00 WIB</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Daftar Akun Baru -->
+    <div id="registerModal" class="modal-backdrop" onclick="closeModalOnBackdrop(event, 'registerModal')">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Daftar Member Carolin</h3>
+                <button type="button" class="modal-close-btn" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <p class="modal-desc">Dapatkan diskon sambutan voucher beku Rp25.000 untuk pembelian pertama Anda!</p>
+            <form onsubmit="handleRegister(event)" class="modal-form">
+                <div class="field-group">
+                    <label class="field-label">Nama Lengkap</label>
+                    <div class="pill-input-box">
+                        <input type="text" id="regName" required placeholder="Nama lengkap Anda">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Email atau No. WhatsApp</label>
+                    <div class="pill-input-box">
+                        <input type="text" id="regContact" required placeholder="0812xxxx atau email@domain.com">
+                    </div>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Buat Kata Sandi</label>
+                    <div class="pill-input-box">
+                        <input type="password" id="regPass" required minlength="6" placeholder="Minimal 6 karakter">
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit-main" style="margin-top: 10px;">
+                    <span>Daftar Sekarang & Klaim Voucher</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Interactive Toast -->
+    <div id="loginToast" class="login-toast" aria-live="polite"></div>
+
+    <script src="js/global.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>

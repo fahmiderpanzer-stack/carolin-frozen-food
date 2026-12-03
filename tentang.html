@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami | Carolin Frozen Food</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/tentang.css">
+</head>
+<body>
+
+    <!-- Unified Site Header -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html" title="Carolin Frozen Food">
+                <img src="images/carolin-logo.png" alt="Carolin Frozen Food" style="height: 32px; object-fit: contain;">
+            </a>
+
+
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka Menu Navigasi">☰</button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Beranda</a>
+                <a href="menu.html">Menu Produk</a>
+                <a href="riwayat.html">Riwayat Pesanan</a>
+                <a class="active" href="tentang.html">Tentang Kami</a>
+                <a href="kontak.html">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="cart-link" href="keranjang.html" title="Buka Keranjang Belanja">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                    <span>Keranjang</span>
+                    <span id="cartCount" class="cart-count-badge" style="display: none;">0</span>
+                </a>
+                <a class="btn-login-nav" href="login.html" title="Masuk ke Akun Pelanggan">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Masuk</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main About View -->
+    <main class="container page-main">
+        <div class="page-header-box">
+            <div class="breadcrumb-inline">
+                <a href="index.html">Beranda</a>
+                <span>›</span>
+                <span class="active">Tentang Kami</span>
+            </div>
+
+            <h1 class="section-title">Dedikasi Rantai Dingin Carolin</h1>
+            <p class="section-subtitle">Komitmen kami menyajikan makanan beku bermutu tinggi, aman, dan higienis untuk keluarga Indonesia.</p>
+        </div>
+
+        <section style="background: #ffffff; border: 1px solid var(--border-line); border-radius: 24px; padding: 40px; box-shadow: var(--shadow-card); margin-bottom: 30px;">
+            <div style="display: grid; grid-template-columns: 80px 1fr; gap: 24px; align-items: start;">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); border: 1px solid #a5f3fc; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: var(--cold-mint); box-shadow: 0 4px 14px rgba(8, 145, 178, 0.15);">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93 4.93 19.07"/></svg>
+                </div>
+                <div>
+                    <div class="eyebrow-pill" style="margin-bottom: 12px;">FILOSOFI KAMI</div>
+                    <h2 style="font-size: 22px; font-weight: 800; color: var(--text-primary); margin-bottom: 12px;">Solusi Praktis & Bernutrisi untuk Meja Makan Anda</h2>
+                    <p style="font-size: 14px; color: #475569; line-height: 1.7; margin-bottom: 16px;">
+                        Carolin Frozen Food lahir dari kebutuhan keluarga modern akan kepraktisan mengolah hidangan tanpa mengorbankan kualitas rasa dan nutrisi. Dengan dukungan teknologi rantai dingin sub-zero (-18°C), kami memastikan setiap potongan daging, seafood, sosis, dan dimsum tetap segar seperti saat pertama kali dibekukan.
+                    </p>
+                    <p style="font-size: 14px; color: #475569; line-height: 1.7;">
+                        Mulai dari pemilihan bahan baku halal berstandar tinggi, pengemasan berlapis termal khusus (*insulated pack*), hingga pengantaran cepat dengan kurir pendingin, Carolin adalah mitra andalan dapur keluarga cerdas.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3 Pillars Grid -->
+        <div class="assurance-grid" style="margin-bottom: 40px;">
+            <div class="assurance-card">
+                <div class="assurance-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <h3>100% Bahan Alami & Halal</h3>
+                <p>Diproduksi dari daging pilihan tanpa bahan pengawet kimia berbahaya. Aman untuk konsumsi harian anak dan keluarga.</p>
+            </div>
+            <div class="assurance-card">
+                <div class="assurance-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/></svg>
+                </div>
+                <h3>Teknologi Sub-Zero -18°C</h3>
+                <p>Pembekuan cepat (*flash freeze*) mengunci kesegaran tekstur, sari rasa alami, dan vitamin di dalam makanan.</p>
+            </div>
+            <div class="assurance-card">
+                <div class="assurance-icon">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+                </div>
+                <h3>Pengiriman Dingin Cepat</h3>
+                <p>Dilengkapi ice gel kering dan kemasan kedap udara untuk menjamin pesanan tidak meleleh di perjalanan.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" style="margin-bottom: 14px; display: inline-flex;">
+                    <img src="images/carolin-logo.png" alt="Carolin Frozen Food" style="height: 32px; filter: brightness(0) invert(1);">
+                </a>
+                <p>Penyedia aneka makanan beku berkualitas tinggi dengan teknologi rantai dingin terpercaya untuk seluruh keluarga Indonesia.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Navigasi Halaman</h5>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="menu.html">Katalog Menu</a></li>
+                    <li><a href="keranjang.html">Keranjang Belanja</a></li>
+                    <li><a href="riwayat.html">Riwayat Pesanan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Bantuan & Informasi</h5>
+                <ul>
+                    <li><a href="kontak.html">Customer Service 24/7</a></li>
+                    <li><a href="tentang.html">Jaminan Mutu Beku</a></li>
+                    <li><a href="login.html">Akun Saya</a></li>
+                    <li><a href="admin.html">Portal Administrator</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Carolin Frozen Food. Hak Cipta Dilindungi Undang-Undang. Proyek PJBL 2.</p>
+        </div>
+    </footer>
+
+    <script src="js/global.js"></script>
+    <script src="js/tentang.js"></script>
+</body>
+</html>

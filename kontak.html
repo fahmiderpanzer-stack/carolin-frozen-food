@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak & Layanan Bantuan | Carolin Frozen Food</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/kontak.css">
+</head>
+<body>
+
+    <!-- Unified Site Header -->
+    <header class="site-header">
+        <div class="container nav-wrap">
+            <a class="brand" href="index.html" title="Carolin Frozen Food">
+                <img src="images/carolin-logo.png" alt="Carolin Frozen Food" style="height: 32px; object-fit: contain;">
+            </a>
+
+
+            <button class="menu-toggle" onclick="toggleMenu()" aria-label="Buka Menu Navigasi">☰</button>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Beranda</a>
+                <a href="menu.html">Menu Produk</a>
+                <a href="riwayat.html">Riwayat Pesanan</a>
+                <a href="tentang.html">Tentang Kami</a>
+                <a class="active" href="kontak.html">Kontak</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="cart-link" href="keranjang.html" title="Buka Keranjang Belanja">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="8" cy="21" r="1"></circle>
+                        <circle cx="19" cy="21" r="1"></circle>
+                        <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"></path>
+                    </svg>
+                    <span>Keranjang</span>
+                    <span id="cartCount" class="cart-count-badge" style="display: none;">0</span>
+                </a>
+                <a class="btn-login-nav" href="login.html" title="Masuk ke Akun Pelanggan">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span>Masuk</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Contact View -->
+    <main class="container page-main">
+        <div class="page-header-box">
+            <div class="breadcrumb-inline">
+                <a href="index.html">Beranda</a>
+                <span>›</span>
+                <span class="active">Kontak & Layanan Bantuan</span>
+            </div>
+
+            <h1 class="section-title">Hubungi Tim Layanan Carolin</h1>
+            <p class="section-subtitle">Ada pertanyaan seputar pemesanan, kemasan pendingin, atau keluhan produk? Kami siap melayani 24/7.</p>
+        </div>
+
+        <div class="checkout-layout">
+            <!-- Contact Form Card -->
+            <form class="checkout-form-card" id="contactForm">
+                <h2 style="font-size: 16px; font-weight: 800; color: var(--brand-blue); margin-bottom: 16px;">Kirim Pesan Langsung</h2>
+
+                <div class="form-group-field">
+                    <label for="contactName">Nama Lengkap</label>
+                    <input id="contactName" class="form-input-pill" required placeholder="Nama Anda">
+                </div>
+
+                <div class="form-group-field">
+                    <label for="contactEmail">Alamat Email atau No. WhatsApp</label>
+                    <input id="contactEmail" class="form-input-pill" required placeholder="email@domain.com atau 0812xxxx">
+                </div>
+
+                <div class="form-group-field">
+                    <label for="contactTopic">Topik Pertanyaan</label>
+                    <select id="contactTopic" class="form-input-pill" style="cursor: pointer;">
+                        <option>Pertanyaan Pemesanan & Pengiriman Dingin</option>
+                        <option>Klaim Garansi Anti-Cair</option>
+                        <option>Kerjasama Reseller / Grosir Frozen Food</option>
+                        <option>Pertanyaan Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group-field">
+                    <label for="contactMsg">Pesan Anda</label>
+                    <textarea id="contactMsg" class="form-textarea" rows="4" required placeholder="Tuliskan detail pertanyaan atau kendala Anda di sini..."></textarea>
+                </div>
+
+                <button class="btn-primary btn-full" type="submit" style="padding: 12px; margin-top: 10px;">
+                    <span>Kirim Pesan ke Customer Service →</span>
+                </button>
+            </form>
+
+            <!-- Channel Aside -->
+            <aside class="summary-card">
+                <h2>Saluran Resmi 24/7</h2>
+                
+                <a href="https://wa.me/6281234567890" target="_blank" class="assurance-card" style="display: block; margin-bottom: 14px; text-decoration: none; border-color: rgba(5, 150, 105, 0.3); background: #f0fdf4;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; color: #047857;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        <strong style="color: #047857; font-size: 14px;">WhatsApp Hotline</strong>
+                    </div>
+                    <p style="font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 2px;">+62 812-3456-7890</p>
+                    <small style="color: #059669;">Respon kilat di bawah 5 menit</small>
+                </a>
+
+                <div class="assurance-card" style="margin-bottom: 14px;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; color: var(--brand-blue);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                        <strong style="color: var(--brand-blue); font-size: 14px;">Email Support</strong>
+                    </div>
+                    <p style="font-size: 13px; font-weight: 700; color: #1e293b; margin-bottom: 2px;">halo@carolinfrozen.com</p>
+                    <small style="color: #64748b;">Dibalas dalam 1×24 jam kerja</small>
+                </div>
+
+                <div class="assurance-card">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px; color: var(--brand-blue);">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+                        <strong style="color: var(--brand-blue); font-size: 14px;">Central Cold Hub Malang</strong>
+                    </div>
+                    <p style="font-size: 12.5px; color: #475569; line-height: 1.4;">Jl. Soekarno Hatta No. 88, Kec. Lowokwaru, Kota Malang, Jawa Timur 65141</p>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Site Footer -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" style="margin-bottom: 14px; display: inline-flex;">
+                    <img src="images/carolin-logo.png" alt="Carolin Frozen Food" style="height: 32px; filter: brightness(0) invert(1);">
+                </a>
+                <p>Penyedia aneka makanan beku berkualitas tinggi dengan teknologi rantai dingin terpercaya untuk seluruh keluarga Indonesia.</p>
+            </div>
+
+            <div class="footer-col">
+                <h5>Navigasi Halaman</h5>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="menu.html">Katalog Menu</a></li>
+                    <li><a href="keranjang.html">Keranjang Belanja</a></li>
+                    <li><a href="riwayat.html">Riwayat Pesanan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h5>Bantuan & Informasi</h5>
+                <ul>
+                    <li><a href="kontak.html">Customer Service 24/7</a></li>
+                    <li><a href="tentang.html">Jaminan Mutu Beku</a></li>
+                    <li><a href="login.html">Akun Saya</a></li>
+                    <li><a href="admin.html">Portal Administrator</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>© 2026 Carolin Frozen Food. Hak Cipta Dilindungi Undang-Undang. Proyek PJBL 2.</p>
+        </div>
+    </footer>
+
+    <script src="js/global.js"></script>
+    <script src="js/kontak.js"></script>
+</body>
+</html>

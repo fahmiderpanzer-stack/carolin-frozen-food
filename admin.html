@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrator | Carolin Frozen Food</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+    <!-- ====================================================================
+         1. Admin Login Screen (Displayed when not logged in)
+         ==================================================================== -->
+    <div id="adminLoginScreen" class="admin-login-screen">
+        <!-- Corner Brand Logo (Pojok Kanan Atas Layar Login) -->
+        <div class="admin-login-corner">
+            <a href="index.html" class="admin-login-corner-link" title="Kembali ke Toko Publik Carolin">
+                <span class="corner-text">Kembali ke Toko</span>
+                <img src="images/carolin-logo.png" alt="Carolin Frozen Food" class="corner-logo-img">
+            </a>
+        </div>
+
+        <div class="admin-login-box">
+            <!-- Logo Carolin di Tengah Kotak Login -->
+            <div class="admin-login-logo-wrap">
+                <a href="index.html" title="Kembali ke Beranda Carolin">
+                    <img src="images/carolin-logo.png" alt="Carolin Frozen Food" class="admin-login-logo">
+                </a>
+            </div>
+            <div class="admin-login-badge">Portal Administrator</div>
+            <h2>Masuk Panel Admin</h2>
+            <p>Kelola katalog produk, stok makanan beku, dan pantau status pesanan pelanggan secara terpusat.</p>
+
+            <form id="adminLoginForm" onsubmit="handleAdminLogin(event)">
+                <div class="form-group-field" style="text-align: left; margin-bottom: 16px;">
+                    <label for="adminUsername">Username Admin</label>
+                    <input type="text" id="adminUsername" class="form-input-pill" required placeholder="Masukkan username admin" value="admin">
+                </div>
+
+                <div class="form-group-field" style="text-align: left; margin-bottom: 20px;">
+                    <label for="adminPassword">Kata Sandi</label>
+                    <input type="password" id="adminPassword" class="form-input-pill" required placeholder="Masukkan kata sandi admin" value="admin123">
+                </div>
+
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 13px;">
+                    <span>Masuk ke Dashboard Admin →</span>
+                </button>
+            </form>
+
+            <div class="admin-demo-hint">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                <span><strong>Demo PJBL 2:</strong> Username: <code>admin</code> | Password: <code>admin123</code></span>
+            </div>
+
+            <div style="margin-top: 20px;">
+                <a href="index.html" style="font-size: 12.5px; color: var(--text-muted); font-weight: 600;">← Kembali ke Toko Publik</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         2. Main Admin Dashboard (Displayed when authenticated)
+         ==================================================================== -->
+    <div id="adminDashboardScreen" style="display: none;">
+        
+        <!-- Admin Navigation Topbar -->
+        <header class="admin-navbar">
+            <div class="admin-container admin-nav-inner">
+                <div class="admin-brand-group">
+                    <a href="index.html" class="admin-nav-logo-box" title="Carolin Frozen Food">
+                        <img src="images/carolin-logo.png" alt="Carolin Frozen Food">
+                    </a>
+                    <span class="admin-badge-pill">Central Cold Hub Admin</span>
+                </div>
+
+                <div class="admin-nav-actions">
+                    <a href="index.html" target="_blank" class="btn-store-link" title="Buka Toko Publik di Tab Baru">
+                        <span>Lihat Toko Publik ↗</span>
+                    </a>
+                    
+                    <div class="admin-user-pill">
+                        <span class="admin-user-avatar">A</span>
+                        <span>Administrator</span>
+                    </div>
+
+                    <button type="button" class="btn-admin-logout" onclick="handleAdminLogout()">
+                        Keluar
+                    </button>
+
+                    <!-- Logo Brand di Pojok Kanan Atas Topbar -->
+                    <a href="index.html" class="admin-corner-logo" title="Toko Publik Carolin Frozen Food">
+                        <img src="images/carolin-logo.png" alt="Carolin Frozen Food">
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Admin Content Area -->
+        <main class="admin-container">
+            
+            <!-- Header Row -->
+            <div class="admin-header-row">
+                <div>
+                    <h1 class="admin-page-title">Dashboard Pengelolaan Toko</h1>
+                    <p class="admin-page-subtitle">Pusat kendali produk makanan beku, ketersediaan stok cold storage, dan pemrosesan pesanan.</p>
+                </div>
+                <div>
+                    <button type="button" class="btn-primary" onclick="openAddProductModal()" style="padding: 10px 20px; font-size: 13px;">
+                        <span>+ Tambah Produk Baru</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bento Stats Grid -->
+            <div class="admin-stats-grid">
+                <div class="admin-stat-card">
+                    <div class="stat-icon-wrap income">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+                    </div>
+                    <div class="stat-info-wrap">
+                        <small>Total Penjualan</small>
+                        <strong id="statTotalIncome">Rp0</strong>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon-wrap orders">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    </div>
+                    <div class="stat-info-wrap">
+                        <small>Total Pesanan Masuk</small>
+                        <strong id="statTotalOrders">0 Pesanan</strong>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon-wrap products">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    </div>
+                    <div class="stat-info-wrap">
+                        <small>Total Item Produk</small>
+                        <strong id="statTotalProducts">0 Menu</strong>
+                    </div>
+                </div>
+
+                <div class="admin-stat-card">
+                    <div class="stat-icon-wrap warning">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <div class="stat-info-wrap">
+                        <small>Stok Menipis / Habis</small>
+                        <strong id="statLowStock" style="color: #dc2626;">0 Item</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs Bar -->
+            <div class="admin-tabs-bar">
+                <button type="button" class="admin-tab-btn active" id="tabBtnProducts" onclick="switchAdminTab('products')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+                    <span>Kelola Produk & Stok</span>
+                    <span id="tabBadgeProductsCount" class="admin-tab-badge">0</span>
+                </button>
+
+                <button type="button" class="admin-tab-btn" id="tabBtnOrders" onclick="switchAdminTab('orders')">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+                    <span>Kelola Pesanan & Status</span>
+                    <span id="tabBadgeOrdersCount" class="admin-tab-badge">0</span>
+                </button>
+            </div>
+
+            <!-- ================================================================
+                 TAB 1: KELOLA PRODUK & STOK
+                 ================================================================ -->
+            <section id="panelProducts" class="admin-panel active">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3>Daftar Produk & Kontrol Stok Cold Storage</h3>
+                            <p style="font-size: 12.5px; color: var(--text-muted);">Ubah jumlah stok secara langsung atau edit rincian informasi produk.</p>
+                        </div>
+                        
+                        <div class="admin-table-tools">
+                            <input
+                                type="search"
+                                id="adminProductSearch"
+                                class="admin-search-input"
+                                placeholder="Cari nama produk..."
+                                oninput="filterAdminProducts()"
+                            >
+                            <select id="adminStockFilter" class="admin-filter-select" onchange="filterAdminProducts()">
+                                <option value="all">Semua Status Stok</option>
+                                <option value="safe">Stok Aman (> 10)</option>
+                                <option value="low">Stok Menipis (1 - 10)</option>
+                                <option value="out">Stok Habis (0)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Produk</th>
+                                    <th>Kategori</th>
+                                    <th>Harga Jual</th>
+                                    <th>Jumlah Stok</th>
+                                    <th>Status Stok</th>
+                                    <th>Update Stok Cepat</th>
+                                    <th>Aksi Pengelolaan</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminProductTableBody">
+                                <!-- Rendered dynamically by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ================================================================
+                 TAB 2: KELOLA PESANAN & STATUS
+                 ================================================================ -->
+            <section id="panelOrders" class="admin-panel">
+                <div class="admin-card">
+                    <div class="admin-card-header">
+                        <div>
+                            <h3>Daftar Pesanan Masuk Pelanggan</h3>
+                            <p style="font-size: 12.5px; color: var(--text-muted);">Pantau rincian pemesanan dan perbarui status proses rantai dingin pesanan.</p>
+                        </div>
+
+                        <div class="admin-table-tools">
+                            <input
+                                type="search"
+                                id="adminOrderSearch"
+                                class="admin-search-input"
+                                placeholder="Cari No. Pesanan / Nama..."
+                                oninput="filterAdminOrders()"
+                            >
+                            <select id="adminOrderFilter" class="admin-filter-select" onchange="filterAdminOrders()">
+                                <option value="all">Semua Status Pesanan</option>
+                                <option value="Diproses">Sedang Diproses</option>
+                                <option value="Pengiriman">Dalam Pengiriman</option>
+                                <option value="Selesai">Selesai / Diterima</option>
+                                <option value="Menunggu">Menunggu Pembayaran</option>
+                                <option value="Dibatalkan">Dibatalkan</option>
+                            </select>
+                            <button type="button" class="btn-secondary" onclick="loadSampleDemoOrders()" style="padding: 8px 14px; font-size: 12px;">
+                                + Muat Pesanan Demo
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="admin-table-wrap">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>No. Pesanan</th>
+                                    <th>Waktu Pemesanan</th>
+                                    <th>Pelanggan</th>
+                                    <th>Item & Total</th>
+                                    <th>Kurir Dingin</th>
+                                    <th>Status Pesanan Saat Ini</th>
+                                    <th>Perbarui Status</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminOrderTableBody">
+                                <!-- Rendered dynamically by script.js -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ====================================================================
+         3. Modal Form: Tambah / Edit Produk
+         ==================================================================== -->
+    <div id="modalProductForm" class="admin-modal-backdrop">
+        <div class="admin-modal-card">
+            <div class="admin-modal-header">
+                <h3 id="modalProductTitle">Tambah Produk Baru</h3>
+                <button type="button" class="admin-modal-close" onclick="closeProductModal()">✕</button>
+            </div>
+
+            <form id="productForm" onsubmit="handleSaveProduct(event)">
+                <input type="hidden" id="formProductId">
+
+                <div class="form-group-field">
+                    <label for="formProductName">Nama Produk Makanan Beku *</label>
+                    <input type="text" id="formProductName" class="form-input-pill" required placeholder="Contoh: Nugget Ayam Crispy">
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group-field">
+                        <label for="formProductCategory">Kategori Olahan *</label>
+                        <select id="formProductCategory" class="form-input-pill" required>
+                            <option value="Ayam">Olahan Ayam</option>
+                            <option value="Sosis">Sosis & Daging</option>
+                            <option value="Seafood">Seafood Segar</option>
+                            <option value="Snack">Dimsum & Camilan</option>
+                        </select>
+                    </div>
+                    <div class="form-group-field">
+                        <label for="formProductPrice">Harga (Rp) *</label>
+                        <input type="number" id="formProductPrice" class="form-input-pill" required min="1000" step="500" placeholder="Contoh: 32000">
+                    </div>
+                </div>
+
+                <div class="form-row-2">
+                    <div class="form-group-field">
+                        <label for="formProductStock">Jumlah Stok Awal (Pack) *</label>
+                        <input type="number" id="formProductStock" class="form-input-pill" required min="0" placeholder="Contoh: 25">
+                    </div>
+                    <div class="form-group-field">
+                        <label for="formProductTemp">Suhu Dingin Standar</label>
+                        <input type="text" id="formProductTemp" class="form-input-pill" value="-18°C" placeholder="-18°C">
+                    </div>
+                </div>
+
+                <div class="form-group-field">
+                    <label for="formProductImage">Pilih Gambar Produk</label>
+                    <select id="formProductImage" class="form-input-pill" onchange="previewSelectedImage(this.value)">
+                        <option value="images/products/nugget-ayam.jpg">Nugget Ayam (images/products/nugget-ayam.jpg)</option>
+                        <option value="images/products/chicken-wings.jpg">Chicken Wings (images/products/chicken-wings.jpg)</option>
+                        <option value="images/products/sosis-bratwurst.jpg">Sosis Bratwurst (images/products/sosis-bratwurst.jpg)</option>
+                        <option value="images/products/dumpling-ayam-udang.jpg">Dumpling Ayam & Udang (images/products/dumpling-ayam-udang.jpg)</option>
+                        <option value="images/products/siomay-dimsum.jpg">Siomay Dimsum (images/products/siomay-dimsum.jpg)</option>
+                        <option value="images/products/otak-otak.jpg">Otak-Otak Ikan (images/products/otak-otak.jpg)</option>
+                        <option value="images/products/kentang-goreng.jpg">Kentang Goreng (images/products/kentang-goreng.jpg)</option>
+                    </select>
+                </div>
+
+                <div class="form-group-field">
+                    <label for="formProductCustomImage">Atau Masukkan URL / Path Gambar Kustom (Opsional)</label>
+                    <input type="text" id="formProductCustomImage" class="form-input-pill" placeholder="Contoh: images/products/nama-file.jpg">
+                </div>
+
+                <div class="form-group-field">
+                    <label for="formProductDesc">Deskripsi Produk *</label>
+                    <textarea id="formProductDesc" class="form-textarea" rows="3" required placeholder="Deskripsi rasa, bahan baku, dan keunggulan produk..."></textarea>
+                </div>
+
+                <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+                    <button type="button" class="btn-secondary" onclick="closeProductModal()">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan Produk</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ====================================================================
+         4. Modal: Rincian Lengkap Pesanan Pelanggan
+         ==================================================================== -->
+    <div id="modalOrderDetail" class="admin-modal-backdrop">
+        <div class="admin-modal-card">
+            <div class="admin-modal-header">
+                <h3 id="modalOrderTitle">Rincian Pesanan</h3>
+                <button type="button" class="admin-modal-close" onclick="closeOrderDetailModal()">✕</button>
+            </div>
+
+            <div id="modalOrderBodyContent">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
